@@ -8,28 +8,27 @@ const links = [
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#journey' },
-  { label: 'Education', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
 
 const projects = [
   {
-    number: '01', name: 'KERNOX', type: 'GROUP PROJECT', stack: 'eBPF · C · Python · MITRE ATT&CK',
+    number: '01', name: 'KERNOX', type: 'GROUP PROJECT', stack: 'eBPF · C · Python · MITRE ATT&CK', github: 'https://github.com/threetheodrummer?tab=repositories',
     description: 'Kernel-level endpoint telemetry and detection. Captures syscall, process creation, file access and network socket events, then normalizes telemetry and maps suspicious behaviour to MITRE ATT&CK techniques.',
     outcome: 'Includes baseline profiling and severity scoring, with detection coverage validated against simulated attack scenarios in an isolated lab.'
   },
   {
-    number: '02', name: 'CloudChain', type: 'SOLO PROJECT', stack: 'AWS · Python · Boto3 · CIS Benchmarks',
+    number: '02', name: 'CloudChain', type: 'SOLO PROJECT', stack: 'AWS · Python · Boto3 · CIS Benchmarks', github: 'https://github.com/threetheodrummer/CloudChain',
     description: 'An AWS Cloud Security Posture Management tool that scans for high-impact misconfigurations across S3, IAM, security groups, CloudTrail, EBS encryption and root-account usage.',
     outcome: 'Benchmarks findings against the CIS AWS Foundations Benchmark and produces severity classifications with resource-specific remediation guidance.'
   },
   {
-    number: '03', name: 'Open-Source SOC Pipeline with LLM Alert Triage', type: 'TEAM RESEARCH PROJECT', stack: 'Python · Ollama · Llama 3.1 8B · Mistral 7B',
+    number: '03', name: 'Open-Source SOC Pipeline with LLM Alert Triage', type: 'TEAM RESEARCH PROJECT', stack: 'Python · Ollama · Llama 3.1 8B · Mistral 7B', github: 'https://github.com/threetheodrummer?tab=repositories',
     description: 'A research project exploring prompt-injection resistance in automated SOC alert triage. Owned local LLM inference and adversarial evaluation for a four-person team.',
     outcome: 'Evaluated raw versus sanitized alerts across two local models, measuring attack-success rate, precision, recall and added latency. Research paper in progress.'
   },
   {
-    number: '04', name: 'Compliance Readiness Audit Tool', type: 'SOLO PROJECT', stack: 'Python · ISO/IEC 27001 · NIST CSF',
+    number: '04', name: 'Compliance Readiness Audit Tool', type: 'SOLO PROJECT', stack: 'Python · ISO/IEC 27001 · NIST CSF', github: 'https://github.com/threetheodrummer/Compliance-Readiness-Audit-',
     description: 'An assessment engine that maps questionnaire responses to ISO/IEC 27001 Annex A and NIST CSF controls.',
     outcome: 'Generates scored gap analysis with risk-ranked remediation guidance; developed from design through a deployment-ready solution during internship at Hamsa Hitech.'
   },
@@ -77,6 +76,7 @@ export default function App() {
       </section>
 
       <section className="about section shell page-section" id="about">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">01 / THE PERSON</p>
         <div className="about-photo-wrap"><img src="/parth-portrait.jpeg" alt="Portrait of Parth Joshi" className="about-portrait" /></div>
         <div className="about-content">
@@ -87,16 +87,18 @@ export default function App() {
       </section>
 
       <section className="work section shell page-section" id="work">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">02 / SELECTED WORK</p>
         <div className="section-heading"><h2>Ideas turned<br /><span>into systems.</span></h2><p>Projects across endpoint visibility, cloud posture, AI security and compliance.</p></div>
         {projects.map(project => <article className="work-card project-card" key={project.number}>
           <span className="work-number">{project.number}</span>
           <div><p className="project-type">{project.type}</p><h3>{project.name}</h3><p>{project.description}</p><p className="project-outcome">{project.outcome}</p><span className="project-stack">{project.stack}</span></div>
-          <span className="work-tag">VIEW DETAILS</span>
+          <a className="work-tag project-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>VIEW DETAILS <ArrowUpRight size={14} /></a>
         </article>)}
       </section>
 
       <section className="experience section shell page-section" id="experience">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">03 / EXPERIENCE</p>
         <div><h2>Learning by<br /><span>doing the work.</span></h2>
           {experience.map(item => <article className="timeline-item" key={item.company + item.date}><p className="timeline-date">{item.date}</p><h3>{item.role} <span>· {item.company}</span></h3><p>{item.detail}</p></article>)}
@@ -104,6 +106,7 @@ export default function App() {
       </section>
 
       <section className="skills section shell page-section" id="skills">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">04 / TOOLKIT</p>
         <div><h2>Curiosity meets<br /><span>hands-on practice.</span></h2>
           <div className="skill-list">{skills.map(([name, values]) => <div className="skill-row" key={name}><h3>{name}</h3><p>{values}</p></div>)}</div>
@@ -112,11 +115,13 @@ export default function App() {
       </section>
 
       <section className="education section shell page-section" id="journey">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">05 / EDUCATION</p>
         <div><h2>Building the<br /><span>foundations.</span></h2><h3>B.Tech, Computer Science & Engineering (Cybersecurity)</h3><p className="section-copy">Symbiosis Skills & Professional University, Pune · 2023–2027 (Expected)</p><p className="section-copy">Coursework: Operating Systems, Cloud Computing, Network Security, Cryptography, Ethical Hacking, Risk & Compliance.</p></div>
       </section>
 
       <section className="contact section shell page-section" id="contact">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">06 / SAY HELLO</p>
         <div><h2>Have something<br /><em>in mind?</em></h2><p className="section-copy">Interested in cybersecurity, collaboration, internships or building something useful? I'd be glad to connect.</p>
           <a className="contact-link" href="mailto:joshiparth0103@gmail.com">Let's talk <ArrowUpRight /></a>
