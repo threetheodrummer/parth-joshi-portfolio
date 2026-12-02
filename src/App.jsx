@@ -7,6 +7,7 @@ const links = [
   { label: 'Projects', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Education', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -113,7 +114,23 @@ export default function App() {
         <p className="section-kicker">04 / TOOLKIT</p>
         <div className="page-main"><h2>Curiosity meets<br /><span>hands-on practice.</span></h2>
           <div className="skill-list">{skills.map(([name, values]) => <div className="skill-row" key={name}><h3>{name}</h3><p>{values}</p></div>)}</div>
-          <p className="section-copy certs"><strong>Certifications & learning</strong><br />CCNA — Cisco · Cloud Security Fundamentals — Palo Alto Networks (June 2026) · TryHackMe SOC Level 1, SIEM analysis and incident response · Hack The Box enumeration, exploitation and privilege-escalation labs.</p>
+        </div>
+      </section>
+
+      <section className="certifications section shell page-section" id="certifications">
+        <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
+        <p className="section-kicker">06 / CERTIFICATIONS</p>
+        <div className="page-main certifications-main">
+          <h2>Credentials that<br /><span>back the curiosity.</span></h2>
+          <p className="certifications-intro">A growing collection of certifications, learning milestones and industry-led programmes.</p>
+          <div className="certification-grid">
+            <article className="certification-card"><span className="certification-index">01</span><div><p className="certification-provider">CISCO</p><h3>Cisco Certified Network Associate</h3><p>Networking foundations and infrastructure.</p></div></article>
+            <article className="certification-card"><span className="certification-index">02</span><div><p className="certification-provider">PALO ALTO</p><h3>Cloud Security Fundamentals</h3><p>Cloud security concepts and fundamentals.</p></div></article>
+            <article className="certification-card"><span className="certification-index">03</span><div><p className="certification-provider">TRYHACKME</p><h3>Pre Security</h3><p>Foundational cybersecurity and security concepts.</p></div></article>
+            <article className="certification-card"><span className="certification-index">04</span><div><p className="certification-provider">BE10X</p><h3>AI Tools Workshop</h3><p>Practical exposure to AI tools and workflows.</p></div></article>
+            <article className="certification-card"><span className="certification-index">05</span><div><p className="certification-provider">TATA</p><h3>Cybersecurity Analyst Job Simulation</h3><p>Job simulation focused on cybersecurity analyst work.</p></div></article>
+            <article className="certification-card"><span className="certification-index">06</span><div><p className="certification-provider">MASTERCARD</p><h3>Cybersecurity Job Simulation</h3><p>Job simulation exploring practical cybersecurity tasks.</p></div></article>
+          </div>
         </div>
       </section>
 
