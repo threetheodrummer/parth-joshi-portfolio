@@ -1,4 +1,6 @@
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+import Silk from './components/Silk/Silk';
+import FoldText from './components/FoldText/FoldText';
 
 const links = [
   { label: 'About', href: '#about' },
@@ -56,14 +58,20 @@ export default function App() {
         <a className="availability" href="#contact"><span /> Open to opportunities</a>
       </nav>
 
-      <section className="hero shell">
-        <p className="eyebrow"><span className="eyebrow-line" /> A little about the person behind the screen</p>
-        <h1>Curious by nature.<br /><em>Driven to build.</em></h1>
-        <div className="hero-bottom">
-          <p className="intro">I'm Parth Joshi — a cybersecurity-focused computer science student exploring detection engineering, SOC operations, cloud security and the ways thoughtful engineering can make technology safer.</p>
-          <a className="round-link" href="#about" aria-label="Scroll to about section"><ArrowDownRight /></a>
+      <section className="landing-hero" id="home">
+        <div className="landing-silk" aria-hidden="true">
+          <Silk color="#f43f5e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro />
         </div>
-        <div className="hero-index"><span>PORTFOLIO / 2026</span><span>PUNE, INDIA · OPEN TO THE WORLD</span></div>
+        <div className="landing-overlay" />
+        <div className="landing-content">
+          <p className="landing-eyebrow">PERSONAL PORTFOLIO <span>·</span> 2026</p>
+          <h1 className="landing-name"><FoldText text="PARTH JOSHI" foldStyle="paper" splitBy="char" hinge="top" trigger="scroll" foldAngle={92} duration={0.65} stagger={0.045} staggerFrom="start" ease="power3.out" loopDelay={1.4} hoverRefold={true} refoldRadius={140} refoldAngle={45} perspective={700} creaseShading={0.55} fontSize="clamp(3rem, 10vw, 7rem)" fontWeight={800} /></h1>
+          <p className="landing-subtitle">CYBERSECURITY · ENGINEERING · CURIOSITY</p>
+        </div>
+        <a className="scroll-cue" href="#about" aria-label="Scroll down to explore">
+          <span>SCROLL TO EXPLORE</span><ArrowDown size={20} strokeWidth={1.5} />
+        </a>
+        <div className="landing-index"><span>BASED IN PUNE, INDIA</span><span>SCROLL TO DISCOVER</span></div>
       </section>
 
       <section className="about section shell" id="about">
