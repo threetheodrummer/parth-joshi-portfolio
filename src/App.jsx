@@ -78,29 +78,33 @@ export default function App() {
       <section className="about section shell page-section" id="about">
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">01 / THE PERSON</p>
-        <div className="about-photo-wrap"><img src="/parth-portrait.jpeg" alt="Portrait of Parth Joshi" className="about-portrait" /></div>
-        <div className="about-content">
-          <h2>More than a title.<br /><span>A work in progress.</span></h2>
-          <p className="section-copy">I'm pursuing a B.Tech in Computer Science & Engineering (Cybersecurity) at Symbiosis Skills & Professional University. I learn by building, testing ideas in practical environments and understanding why systems behave the way they do. I value consistency over shortcuts, curiosity over assumptions, and work that solves a real problem.</p>
-          <div className="quick-facts"><span>2027 GRADUATING CLASS</span><span>CGPA 8.0 / 10</span><span>NO ACTIVE BACKLOGS</span></div>
+        <div className="page-main about-main">
+          <div className="about-photo-wrap"><img src="/parth-portrait.jpeg" alt="Portrait of Parth Joshi" className="about-portrait" /></div>
+          <div className="about-content">
+            <h2>More than a title.<br /><span>A work in progress.</span></h2>
+            <p className="section-copy">I'm pursuing a B.Tech in Computer Science & Engineering (Cybersecurity) at Symbiosis Skills & Professional University. I learn by building, testing ideas in practical environments and understanding why systems behave the way they do. I value consistency over shortcuts, curiosity over assumptions, and work that solves a real problem.</p>
+            <div className="quick-facts"><span>2027 GRADUATING CLASS</span><span>CGPA 8.0 / 10</span><span>NO ACTIVE BACKLOGS</span></div>
+          </div>
         </div>
       </section>
 
       <section className="work section shell page-section" id="work">
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">02 / SELECTED WORK</p>
-        <div className="section-heading"><h2>Ideas turned<br /><span>into systems.</span></h2><p>Projects across endpoint visibility, cloud posture, AI security and compliance.</p></div>
-        {projects.map(project => <article className="work-card project-card" key={project.number}>
-          <span className="work-number">{project.number}</span>
-          <div><p className="project-type">{project.type}</p><h3>{project.name}</h3><p>{project.description}</p><p className="project-outcome">{project.outcome}</p><span className="project-stack">{project.stack}</span></div>
-          <a className="work-tag project-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>VIEW DETAILS <ArrowUpRight size={14} /></a>
-        </article>)}
+        <div className="page-main work-main">
+          <div className="section-heading"><h2>Ideas turned<br /><span>into systems.</span></h2><p>Projects across endpoint visibility, cloud posture, AI security and compliance.</p></div>
+          {projects.map(project => <article className="work-card project-card" key={project.number}>
+            <span className="work-number">{project.number}</span>
+            <div><p className="project-type">{project.type}</p><h3>{project.name}</h3><p>{project.description}</p><p className="project-outcome">{project.outcome}</p><span className="project-stack">{project.stack}</span></div>
+            <a className="work-tag project-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>VIEW DETAILS <ArrowUpRight size={14} /></a>
+          </article>)}
+        </div>
       </section>
 
       <section className="experience section shell page-section" id="experience">
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">03 / EXPERIENCE</p>
-        <div><h2>Learning by<br /><span>doing the work.</span></h2>
+        <div className="page-main"><h2>Learning by<br /><span>doing the work.</span></h2>
           {experience.map(item => <article className="timeline-item" key={item.company + item.date}><p className="timeline-date">{item.date}</p><h3>{item.role} <span>· {item.company}</span></h3><p>{item.detail}</p></article>)}
         </div>
       </section>
@@ -108,7 +112,7 @@ export default function App() {
       <section className="skills section shell page-section" id="skills">
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">04 / TOOLKIT</p>
-        <div><h2>Curiosity meets<br /><span>hands-on practice.</span></h2>
+        <div className="page-main"><h2>Curiosity meets<br /><span>hands-on practice.</span></h2>
           <div className="skill-list">{skills.map(([name, values]) => <div className="skill-row" key={name}><h3>{name}</h3><p>{values}</p></div>)}</div>
           <p className="section-copy certs"><strong>Certifications & learning</strong><br />CCNA — Cisco · Cloud Security Fundamentals — Palo Alto Networks (June 2026) · TryHackMe SOC Level 1, SIEM analysis and incident response · Hack The Box enumeration, exploitation and privilege-escalation labs.</p>
         </div>
@@ -117,13 +121,13 @@ export default function App() {
       <section className="education section shell page-section" id="journey">
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">05 / EDUCATION</p>
-        <div><h2>Building the<br /><span>foundations.</span></h2><h3>B.Tech, Computer Science & Engineering (Cybersecurity)</h3><p className="section-copy">Symbiosis Skills & Professional University, Pune · 2023–2027 (Expected)</p><p className="section-copy">Coursework: Operating Systems, Cloud Computing, Network Security, Cryptography, Ethical Hacking, Risk & Compliance.</p></div>
+        <div className="page-main"><h2>Building the<br /><span>foundations.</span></h2><h3>B.Tech, Computer Science & Engineering (Cybersecurity)</h3><p className="section-copy">Symbiosis Skills & Professional University, Pune · 2023–2027 (Expected)</p><p className="section-copy">Coursework: Operating Systems, Cloud Computing, Network Security, Cryptography, Ethical Hacking, Risk & Compliance.</p></div>
       </section>
 
       <section className="contact section shell page-section" id="contact">
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">06 / SAY HELLO</p>
-        <div><h2>Have something<br /><em>in mind?</em></h2><p className="section-copy">Interested in cybersecurity, collaboration, internships or building something useful? I'd be glad to connect.</p>
+        <div className="page-main"><h2>Have something<br /><em>in mind?</em></h2><p className="section-copy">Interested in cybersecurity, collaboration, internships or building something useful? I'd be glad to connect.</p>
           <a className="contact-link" href="mailto:joshiparth0103@gmail.com">Let's talk <ArrowUpRight /></a>
           <div className="contact-details"><a href="mailto:joshiparth0103@gmail.com">joshiparth0103@gmail.com</a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink /></a><a href="https://github.com/threetheodrummer" target="_blank" rel="noreferrer">GitHub <ExternalLink /></a></div>
           <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>
