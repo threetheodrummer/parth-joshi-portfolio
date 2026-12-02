@@ -6,3 +6,24 @@
 
 .quick-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.quick-facts span,.project-stack{font:9px 'DM Mono',monospace;letter-spacing:.8px;color:var(--accent);border:1px solid #3a3a32;padding:9px 11px}.project-card{grid-template-columns:60px 1fr auto;align-items:start}.project-card h3{font-size:24px;max-width:700px;line-height:1.3}.project-type,.timeline-date{font:9px 'DM Mono',monospace;letter-spacing:1px;color:var(--accent)!important;margin:0 0 12px!important}.project-card p,.timeline-item p,.skill-row p{max-width:720px;line-height:1.8}.project-card .project-outcome{color:#c4c0b8;margin-top:10px}.project-stack{display:inline-block;margin-top:8px;color:#aaa69f}.experience,.skills,.education{display:grid;grid-template-columns:1fr 2fr;gap:40px}.timeline-item{padding:24px 0;border-top:1px solid var(--line)}.timeline-item h3,.education h3{font-size:20px;font-weight:500;margin:0 0 10px}.timeline-item h3 span{color:var(--muted)}.timeline-item p:last-child{color:#aaa69f;font-size:13px}.skill-list{margin-top:30px}.skill-row{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}.skill-row h3{font-size:13px;font-weight:500;margin:0}.skill-row p{font-size:13px;color:#aaa69f;margin:0}.certs{margin-top:30px}.certs strong{color:#eeeae4;font-weight:500}.contact-details{display:flex;flex-wrap:wrap;gap:24px;margin-top:38px;color:#aaa69f;font:11px 'DM Mono',monospace}.contact-details a{display:flex;align-items:center;gap:6px}.contact-details svg{width:12px;height:12px;color:var(--accent)}
 @media(max-width:700px){.experience,.skills,.education{grid-template-columns:1fr;gap:28px}.project-card{grid-template-columns:30px 1fr}.project-card .work-tag{grid-column:2}.skill-row{grid-template-columns:1fr;gap:8px}.quick-facts{gap:7px}.quick-facts span{font-size:8px}}
+
+/* Immersive Silk opening screen */
+.landing-hero{position:relative;isolation:isolate;min-height:100svh;width:100%;overflow:hidden;display:grid;place-items:center;background:#100b10;color:#fff}
+.landing-silk,.landing-overlay{position:absolute;inset:0}
+.landing-silk{z-index:-2}
+.landing-silk>div{width:100%;height:100%}
+.landing-overlay{z-index:-1;background:linear-gradient(180deg,rgba(10,7,10,.25),rgba(10,7,10,.08) 48%,rgba(10,7,10,.55))}
+.landing-content{position:relative;z-index:1;width:min(1200px,92vw);text-align:center;padding:110px 0 130px}
+.landing-eyebrow,.landing-subtitle,.landing-index,.scroll-cue{font-family:'DM Mono',monospace;letter-spacing:.18em;font-size:10px}
+.landing-eyebrow{color:rgba(255,255,255,.78);margin:0 0 34px}
+.landing-eyebrow span{color:#fb7185;padding:0 8px}
+.landing-name{margin:0 auto;max-width:100%;font-size:clamp(3rem,10vw,7rem);font-weight:800;line-height:1.04;letter-spacing:-.065em;color:#fff;text-shadow:0 3px 35px rgba(0,0,0,.28)}
+.landing-name .fold-text{justify-content:center}
+.landing-subtitle{margin:28px 0 0;color:rgba(255,255,255,.82)}
+.scroll-cue{position:absolute;z-index:2;bottom:72px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:13px;color:#fff;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.scroll-cue:hover{color:#fda4af}
+.scroll-cue svg{animation:scroll-bob 1.7s ease-in-out infinite}
+@keyframes scroll-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.landing-index{position:absolute;z-index:2;bottom:24px;left:32px;right:32px;display:flex;justify-content:space-between;color:rgba(255,255,255,.55);font-size:9px}
+@media(max-width:700px){.landing-content{padding:90px 0 150px}.landing-eyebrow{font-size:9px;margin-bottom:28px}.landing-subtitle{font-size:8px;letter-spacing:.12em}.scroll-cue{bottom:76px;font-size:9px}.landing-index{left:18px;right:18px;bottom:18px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
