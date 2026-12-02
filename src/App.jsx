@@ -126,7 +126,7 @@ export default function App() {
         <div><h2>Have something<br /><em>in mind?</em></h2><p className="section-copy">Interested in cybersecurity, collaboration, internships or building something useful? I'd be glad to connect.</p>
           <a className="contact-link" href="mailto:joshiparth0103@gmail.com">Let's talk <ArrowUpRight /></a>
           <div className="contact-details"><a href="mailto:joshiparth0103@gmail.com">joshiparth0103@gmail.com</a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink /></a><a href="https://github.com/threetheodrummer" target="_blank" rel="noreferrer">GitHub <ExternalLink /></a></div>
-          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>\n          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>
+          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>
         </div>
       </section>
 
