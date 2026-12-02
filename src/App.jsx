@@ -1,5 +1,4 @@
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
-import DitherVeil from './components/DitherVeil/DitherVeil';
 
 const links = [
   { label: 'About', href: '#about' },
@@ -60,9 +59,6 @@ export default function App() {
       <section className="hero shell">
         <p className="eyebrow"><span className="eyebrow-line" /> A little about the person behind the screen</p>
         <h1>Curious by nature.<br /><em>Driven to build.</em></h1>
-        <div className="hero-visual" aria-label="Interactive portrait of Parth Joshi">
-          <DitherVeil src="/parth-portrait.jpeg" pattern="floyd" pixelSize={2} inkColor="#120f17" paperColor="#f4f1ea" revealRadius={200} softness={0.6} linger={1} fit="contain" rimColor="#a78bfa" palette="duotone" levels={2} contrast={1.15} brightness={0} rim={0} reverse={false} wander={false} clickBurst />
-        </div>
         <div className="hero-bottom">
           <p className="intro">I'm Parth Joshi — a cybersecurity-focused computer science student exploring detection engineering, SOC operations, cloud security and the ways thoughtful engineering can make technology safer.</p>
           <a className="round-link" href="#about" aria-label="Scroll to about section"><ArrowDownRight /></a>
