@@ -27,3 +27,5 @@
 .landing-index{position:absolute;z-index:2;bottom:24px;left:32px;right:32px;display:flex;justify-content:space-between;color:rgba(255,255,255,.55);font-size:9px}
 @media(max-width:700px){.landing-content{padding:90px 0 150px}.landing-eyebrow{font-size:9px;margin-bottom:28px}.landing-subtitle{font-size:8px;letter-spacing:.12em}.scroll-cue{bottom:76px;font-size:9px}.landing-index{left:18px;right:18px;bottom:18px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
+
+.socials .social-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;font:700 11px Arial,sans-serif;letter-spacing:-.4px}
