@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, ExternalLink } from 'lucide-react';
 import Silk from './components/Silk/Silk';
 import FoldText from './components/FoldText/FoldText';
 
@@ -121,7 +121,7 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="footer shell"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span><div className="socials"><a href="https://github.com/threetheodrummer" aria-label="GitHub"><Github /></a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" aria-label="LinkedIn"><Linkedin /></a><a href="mailto:joshiparth0103@gmail.com" aria-label="Email"><Mail /></a></div></footer>
+      <footer className="footer shell"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span><div className="socials"><a href="https://github.com/threetheodrummer" aria-label="GitHub"><span className="social-mark">GH</span></a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" aria-label="LinkedIn"><span className="social-mark">in</span></a><a href="mailto:joshiparth0103@gmail.com" aria-label="Email"><Mail /></a></div></footer>
     </main>
   );
 }
