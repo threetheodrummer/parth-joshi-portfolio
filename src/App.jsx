@@ -79,7 +79,6 @@ export default function App() {
         <div className="section-silk" aria-hidden="true"><Silk color="#963e3e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro /></div>
         <p className="section-kicker">01 / THE PERSON</p>
         <div className="page-main about-main">
-          <div className="about-photo-wrap"><img src="/parth-portrait.jpeg" alt="Portrait of Parth Joshi" className="about-portrait" /></div>
           <div className="about-content">
             <h2>More than a title.<br /><span>A work in progress.</span></h2>
             <p className="section-copy">I'm pursuing a B.Tech in Computer Science & Engineering (Cybersecurity) at Symbiosis Skills & Professional University. I learn by building, testing ideas in practical environments and understanding why systems behave the way they do. I value consistency over shortcuts, curiosity over assumptions, and work that solves a real problem.</p>
