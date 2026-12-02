@@ -1,12 +1,16 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, ExternalLink } from 'lucide-react';
+import portraitBase64 from './assets/parth-portrait.b64?raw';
 import Silk from './components/Silk/Silk';
 import FoldText from './components/FoldText/FoldText';
+
+const portraitSrc = `data:image/webp;base64,${portraitBase64.trim()}`;
 
 const links = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -51,14 +55,14 @@ const experience = [
 
 export default function App() {
   return (
-    <main>
-      <nav className="nav shell">
+    <main className="portfolio-pages">
+      <nav className="nav shell page-nav">
         <a className="wordmark" href="#" aria-label="Parth Joshi home">PJ<span>.</span></a>
         <div className="nav-links">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>
         <a className="availability" href="#contact"><span /> Open to opportunities</a>
       </nav>
 
-      <section className="landing-hero" id="home">
+      <section className="landing-hero page-section" id="home">
         <div className="landing-silk" aria-hidden="true">
           <Silk color="#f43f5e" sheenColor="#ffffff" speed={5} scale={1} rotation={0} sheen={0.5} depth={0.5} glow={0.3} noiseIntensity={1.5} mouseInteraction clickRipple intro />
         </div>
@@ -83,7 +87,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="work section shell" id="work">
+      <section className="work section shell page-section" id="work">
         <p className="section-kicker">02 / SELECTED WORK</p>
         <div className="section-heading"><h2>Ideas turned<br /><span>into systems.</span></h2><p>Projects across endpoint visibility, cloud posture, AI security and compliance.</p></div>
         {projects.map(project => <article className="work-card project-card" key={project.number}>
@@ -93,14 +97,14 @@ export default function App() {
         </article>)}
       </section>
 
-      <section className="experience section shell" id="experience">
+      <section className="experience section shell page-section" id="experience">
         <p className="section-kicker">03 / EXPERIENCE</p>
         <div><h2>Learning by<br /><span>doing the work.</span></h2>
           {experience.map(item => <article className="timeline-item" key={item.company + item.date}><p className="timeline-date">{item.date}</p><h3>{item.role} <span>· {item.company}</span></h3><p>{item.detail}</p></article>)}
         </div>
       </section>
 
-      <section className="skills section shell" id="skills">
+      <section className="skills section shell page-section" id="skills">
         <p className="section-kicker">04 / TOOLKIT</p>
         <div><h2>Curiosity meets<br /><span>hands-on practice.</span></h2>
           <div className="skill-list">{skills.map(([name, values]) => <div className="skill-row" key={name}><h3>{name}</h3><p>{values}</p></div>)}</div>
@@ -108,16 +112,16 @@ export default function App() {
         </div>
       </section>
 
-      <section className="education section shell" id="journey">
+      <section className="education section shell page-section" id="journey">
         <p className="section-kicker">05 / EDUCATION</p>
         <div><h2>Building the<br /><span>foundations.</span></h2><h3>B.Tech, Computer Science & Engineering (Cybersecurity)</h3><p className="section-copy">Symbiosis Skills & Professional University, Pune · 2023–2027 (Expected)</p><p className="section-copy">Coursework: Operating Systems, Cloud Computing, Network Security, Cryptography, Ethical Hacking, Risk & Compliance.</p></div>
       </section>
 
-      <section className="contact section shell" id="contact">
+      <section className="contact section shell page-section" id="contact">
         <p className="section-kicker">06 / SAY HELLO</p>
         <div><h2>Have something<br /><em>in mind?</em></h2><p className="section-copy">Interested in cybersecurity, collaboration, internships or building something useful? I'd be glad to connect.</p>
           <a className="contact-link" href="mailto:joshiparth0103@gmail.com">Let's talk <ArrowUpRight /></a>
-          <div className="contact-details"><a href="mailto:joshiparth0103@gmail.com">joshiparth0103@gmail.com</a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink /></a><a href="https://github.com/threetheodrummer" target="_blank" rel="noreferrer">GitHub <ExternalLink /></a></div>
+          <div className="contact-details"><a href="mailto:joshiparth0103@gmail.com">joshiparth0103@gmail.com</a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink /></a><a href="https://github.com/threetheodrummer" target="_blank" rel="noreferrer">GitHub <ExternalLink /></a></div>\n          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>
         </div>
       </section>
 
