@@ -108,3 +108,90 @@ body{min-height:100%;overflow-y:auto}
 .work.page-section .project-link svg{flex:none}
 @media(max-width:900px){.work.page-section .project-link{grid-column:2;justify-self:start}}
 @media(max-width:650px){.work.page-section .project-link{font-size:8px;padding:7px 9px}}
+
+/* Unified full-screen composition: all pages share the intro's 92vw alignment */
+:root{--page-width:min(1200px,92vw)}
+html,body,#root{width:100%;min-height:100%;margin:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;scroll-padding:0}
+body{overflow-x:hidden}
+.portfolio-pages{width:100%;margin:0;padding:0}
+.page-nav{width:100%;padding-inline:4vw;height:76px}
+.page-section{width:100%;max-width:none;min-height:100svh;height:100svh;margin:0;padding:112px max(4vw,calc((100vw - 1200px)/2)) 48px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(150px,.72fr) minmax(0,2fr);column-gap:5vw;align-content:center;align-items:center;position:relative}
+.page-section>.section-kicker{grid-column:1;grid-row:1;align-self:start;padding-top:12px;margin:0}
+.page-section>.section-silk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page-section>.section-silk canvas{width:100%!important;height:100%!important}
+.page-section>*:not(.section-silk){position:relative;z-index:1}
+.about.page-section{grid-template-columns:minmax(150px,.72fr) minmax(260px,.95fr) minmax(0,1.25fr);column-gap:3.2vw}
+.about.page-section>.section-kicker{grid-column:1;grid-row:1}
+.about-photo-wrap{grid-column:2;grid-row:1;height:min(65svh,650px);min-height:0;width:100%;max-width:none}
+.about-content{grid-column:3;grid-row:1}
+.about-content h2{font-size:clamp(36px,4.4vw,68px)}
+.work.page-section{display:grid;grid-template-columns:minmax(150px,.72fr) minmax(0,2fr);grid-template-rows:auto auto repeat(4,auto);column-gap:5vw;row-gap:0;padding-top:90px;padding-bottom:34px;align-content:center}
+.work.page-section>.section-kicker{grid-column:1;grid-row:1}
+.work.page-section .section-heading{grid-column:2;grid-row:1;margin:0 0 18px;align-items:end}
+.work.page-section .project-card{grid-column:2;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;padding:12px 0;min-width:0}
+.work.page-section .project-card h3{font-size:clamp(14px,1.45vw,19px)}
+.work.page-section .project-card p{font-size:clamp(9px,.85vw,11px)}
+.work.page-section .project-stack{font-size:8px}
+.experience.page-section,.skills.page-section,.education.page-section,.contact.page-section{grid-template-columns:minmax(150px,.72fr) minmax(0,2fr);column-gap:5vw;align-content:center}
+.experience.page-section>div,.skills.page-section>div,.education.page-section>div,.contact.page-section>div{grid-column:2;grid-row:1;min-width:0}
+.experience.page-section .timeline-item{padding:13px 0}
+.skills.page-section .skill-row{padding:9px 0}
+.contact.page-section{display:grid}
+.contact.page-section .footer{margin-top:48px;height:auto;padding-top:20px}
+.page-section:not(.landing-hero){transition:background-color .8s ease}
+.page-section:not(.landing-hero)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(125deg,rgba(150,62,62,var(--shade, .10)) 0%,rgba(65,24,30,calc(var(--shade, .10)*.55)) 46%,rgba(5,5,7,.12) 100%);mix-blend-mode:screen}
+#about{--shade:.12}
+#work{--shade:.18}
+#experience{--shade:.24}
+#skills{--shade:.30}
+#journey{--shade:.36}
+#contact{--shade:.42}
+#about .section-silk{opacity:.78}
+#work .section-silk{opacity:.74}
+#experience .section-silk{opacity:.70}
+#skills .section-silk{opacity:.66}
+#journey .section-silk{opacity:.62}
+#contact .section-silk{opacity:.58}
+@media(max-width:900px){
+ .page-section{grid-template-columns:130px minmax(0,1fr);column-gap:26px;padding-inline:4vw}
+ .about.page-section{grid-template-columns:130px minmax(0,.9fr) minmax(0,1.1fr);column-gap:20px}
+ .work.page-section{grid-template-columns:130px minmax(0,1fr)}
+ .work.page-section .project-card{grid-template-columns:28px minmax(0,1fr) auto}
+}
+@media(max-width:650px){
+ .page-nav{height:66px;padding-inline:18px}
+ .page-section{padding:86px 20px 28px;grid-template-columns:1fr;grid-template-rows:auto 1fr;row-gap:12px;align-content:center}
+ .page-section>.section-kicker{grid-column:1;grid-row:1;padding-top:0}
+ .about.page-section{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;row-gap:12px}
+ .about.page-section>.section-kicker{grid-column:1/-1;grid-row:1}
+ .about-photo-wrap{grid-column:1;grid-row:2;height:48svh;max-height:440px;min-height:0}
+ .about-content{grid-column:2;grid-row:2}
+ .about-content h2{font-size:clamp(25px,6vw,36px);letter-spacing:-.04em}
+ .about-content .section-copy{font-size:clamp(9px,2.7vw,12px);line-height:1.55}
+ .quick-facts{display:flex;flex-wrap:wrap;gap:5px}
+ .quick-facts span{font-size:6px;padding:5px}
+ .work.page-section{grid-template-columns:1fr;grid-template-rows:auto auto repeat(4,auto);row-gap:0;padding-top:82px;padding-bottom:20px;align-content:center}
+ .work.page-section>.section-kicker{grid-column:1;grid-row:1}
+ .work.page-section .section-heading{grid-column:1;grid-row:2;margin:0 0 10px}
+ .work.page-section .project-card{grid-column:1;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:8px 0}
+ .work.page-section .project-card h3{font-size:12px;margin-bottom:3px}
+ .work.page-section .project-card p{font-size:8px;line-height:1.35}
+ .work.page-section .project-stack{font-size:6px;padding:4px 5px}
+ .work.page-section .project-link{font-size:7px;padding:6px}
+ .experience.page-section>div,.skills.page-section>div,.education.page-section>div,.contact.page-section>div{grid-column:1;grid-row:2;margin:0}
+ .experience.page-section .timeline-item{padding:8px 0}
+ .experience.page-section .timeline-item p:last-child,.skills.page-section .skill-row p,.education.page-section .section-copy{font-size:10px;line-height:1.5}
+ .skills.page-section .skill-row{padding:6px 0}
+ .skills.page-section .certs{font-size:9px;margin-top:10px}
+ .contact.page-section h2{font-size:clamp(46px,12vw,64px);margin:20px 0}
+ .contact.page-section .footer{margin-top:28px;font-size:7px}
+}
+@media(max-height:700px) and (min-width:651px){
+ .page-section{padding-top:88px;padding-bottom:24px}
+ .about-photo-wrap{height:56svh}
+ .work.page-section .project-card{padding:8px 0}
+ .work.page-section .project-card p{font-size:9px}
+ .experience.page-section .timeline-item{padding:8px 0}
+ .skills.page-section .skill-row{padding:6px 0}
+}
