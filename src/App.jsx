@@ -1,15 +1,13 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, ExternalLink } from 'lucide-react';
-import portraitBase64 from './assets/parth-portrait.b64?raw';
 import Silk from './components/Silk/Silk';
 import FoldText from './components/FoldText/FoldText';
-
-const portraitSrc = `data:image/webp;base64,${portraitBase64.trim()}`;
 
 const links = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#journey' },
   { label: 'Education', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -78,9 +76,10 @@ export default function App() {
         <div className="landing-index"><span>BASED IN PUNE, INDIA</span><span>SCROLL TO DISCOVER</span></div>
       </section>
 
-      <section className="about section shell" id="about">
+      <section className="about section shell page-section" id="about">
         <p className="section-kicker">01 / THE PERSON</p>
-        <div>
+        <div className="about-photo-wrap"><img src="/parth-portrait.jpeg" alt="Portrait of Parth Joshi" className="about-portrait" /></div>
+        <div className="about-content">
           <h2>More than a title.<br /><span>A work in progress.</span></h2>
           <p className="section-copy">I'm pursuing a B.Tech in Computer Science & Engineering (Cybersecurity) at Symbiosis Skills & Professional University. I learn by building, testing ideas in practical environments and understanding why systems behave the way they do. I value consistency over shortcuts, curiosity over assumptions, and work that solves a real problem.</p>
           <div className="quick-facts"><span>2027 GRADUATING CLASS</span><span>CGPA 8.0 / 10</span><span>NO ACTIVE BACKLOGS</span></div>
@@ -121,11 +120,11 @@ export default function App() {
         <p className="section-kicker">06 / SAY HELLO</p>
         <div><h2>Have something<br /><em>in mind?</em></h2><p className="section-copy">Interested in cybersecurity, collaboration, internships or building something useful? I'd be glad to connect.</p>
           <a className="contact-link" href="mailto:joshiparth0103@gmail.com">Let's talk <ArrowUpRight /></a>
-          <div className="contact-details"><a href="mailto:joshiparth0103@gmail.com">joshiparth0103@gmail.com</a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink /></a><a href="https://github.com/threetheodrummer" target="_blank" rel="noreferrer">GitHub <ExternalLink /></a></div>\n          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>
+          <div className="contact-details"><a href="mailto:joshiparth0103@gmail.com">joshiparth0103@gmail.com</a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink /></a><a href="https://github.com/threetheodrummer" target="_blank" rel="noreferrer">GitHub <ExternalLink /></a></div>
+          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>\n          <footer className="footer"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span></footer>
         </div>
       </section>
 
-      <footer className="footer shell"><span>© {new Date().getFullYear()} PARTH JOSHI</span><span>MADE WITH CURIOSITY.</span><div className="socials"><a href="https://github.com/threetheodrummer" aria-label="GitHub"><span className="social-mark">GH</span></a><a href="https://www.linkedin.com/in/parth-joshi-8819b9286/" aria-label="LinkedIn"><span className="social-mark">in</span></a><a href="mailto:joshiparth0103@gmail.com" aria-label="Email"><Mail /></a></div></footer>
     </main>
   );
 }
